@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacienda Santa Ana - Galería Informativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Pantalla de Bienvenida Semitransparente Negra */
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(10px); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+        }
+
+        #welcome-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .brand-text {
+            letter-spacing: 0.15em;
+            font-weight: 700;
+        }
+
+        .hero-logo {
+            max-width: 260px; 
+            width: 65%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            filter: drop-shadow(0 8px 15px rgba(0,0,0,0.4));
+            object-fit: contain; 
+        }
+
+        @media (min-width: 768px) {
+            .hero-logo { max-width: 320px; width: 80%; }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-chedron { background-color: #b84e3a; }
+        .text-chedron { color: #b84e3a; }
+        .hover\:bg-chedron-dark:hover { background-color: #9a3d2e; }
+        .border-chedron { border-color: #b84e3a; }
+        
+        .info-card {
+            background-color: #fcfcfc;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        .info-card:hover {
+            border-color: #e5e5e5;
+            box-shadow: 0 10px 30px -15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen">
+        <h1 class="brand-text text-white text-lg md:text-xl uppercase tracking-[0.3em] font-light animate-pulse text-center px-4">Welcome to</h1>
+    </div>
+
+    <!-- Navegación Principal Simplificada -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="brand-text text-sm md:text-xl text-gray-900 hover:text-[#b84e3a] transition-colors uppercase">
+                        HACIENDA SANTA ANA
+                    </a>
+                </div>
+                
+                <!-- Redes Sociales arriba -->
+                <div class="flex items-center space-x-4">
+                    <a href="https://www.instagram.com/haciendasantaana.bcs/" target="_blank" rel="noopener noreferrer" class="text-chedron hover:text-chedron-dark transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-[85vh] md:h-screen flex items-center justify-center overflow-hidden">
+        <img src="https://i.postimg.cc/VNsdB7fT/Gemini-Generated-Image-v6s3g0v6s3g0v6s3.png" 
+             alt="Fondo Hacienda Santa Ana" 
+             class="absolute w-full h-full object-cover">
+        
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="relative z-10 w-full max-w-lg px-6 flex flex-col items-center justify-center text-center fade-in-up">
+            <div class="w-full mb-8">
+                <img src="https://i.postimg.cc/yd5nc3H6/Diseno-sin-titulo-(53).png" 
+                     alt="Logo Hacienda Santa Ana" 
+                     class="hero-logo mx-auto">
+            </div>
+            
+            <a href="#gallery" class="inline-block bg-white text-gray-900 px-8 md:px-12 py-3 md:py-4 rounded-full font-bold text-sm md:text-lg hover:bg-chedron hover:text-white transition-all transform hover:scale-105 shadow-2xl">
+                Explore Gallery
+            </a>
+        </div>
+    </header>
+
+    <!-- Sección Informativa -->
+    <section id="information" class="py-12 md:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl md:text-5xl font-bold text-gray-900 mb-2 uppercase tracking-widest px-2">
+                    Todos Santos
+                </h2>
+                <p class="text-[10px] md:text-base font-semibold text-gray-500 uppercase tracking-[0.4em] mb-6">
+                    Baja California Sur, México
+                </p>
+                <div class="w-12 md:w-16 h-1 bg-chedron mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-start max-w-5xl mx-auto mb-12 md:mb-20">
+                <div class="text-center md:text-justify px-4">
+                    <p class="text-base md:text-lg text-gray-700 leading-relaxed font-medium">
+                        Explore a unique space where art and design meet. Be captivated by our gallery and discover exceptional leather pieces and silver jewelry, along with a selection of Mexican handicrafts that capture the vibrant essence of Todos Santos.
+                    </p>
+                </div>
+                <div class="text-center md:text-justify border-l-0 md:border-l-2 border-chedron/20 md:pl-16 px-4">
+                    <p class="text-sm text-gray-500 leading-relaxed italic">
+                        Explora un espacio único donde el arte y el diseño se encuentran. Déjate cautivar por nuestra galería y descubre piezas excepcionales en piel y joyería de plata, junto a una selección de artesanía mexicana que captura la esencia vibrante de Todos Santos.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="info-card p-6 md:p-8 rounded-2xl flex flex-col h-full shadow-sm">
+                    <h3 class="text-base md:text-xl font-bold mb-4 text-gray-900 text-center tracking-tight border-b border-gray-100 pb-4">Amate Paper Art Gallery</h3>
+                    <p class="text-gray-700 leading-relaxed text-justify mb-4 text-xs md:text-base">
+                        Unique pieces created with the ancestral amate paper technique, fusing tradition and modernity in every design.
+                    </p>
+                    <p class="text-[10px] text-gray-400 leading-relaxed text-justify mt-auto pt-4 border-t border-gray-50">
+                        Piezas únicas creadas con la técnica ancestral del papel amate, fusionando tradición y modernidad en cada diseño.
+                    </p>
+                </div>
+
+                <div class="info-card p-6 md:p-8 rounded-2xl flex flex-col h-full shadow-sm">
+                    <h3 class="text-base md:text-xl font-bold mb-4 text-gray-900 text-center tracking-tight border-b border-gray-100 pb-4">Leather & Silver</h3>
+                    <p class="text-gray-700 leading-relaxed text-justify mb-4 text-xs md:text-base">
+                        A luxury boutique featuring exclusive leather goods and exotic skins, carefully selected for those who value unparalleled quality.
+                    </p>
+                    <p class="text-[10px] text-gray-400 leading-relaxed text-justify mt-auto pt-4 border-t border-gray-50">
+                        Una boutique de lujo con artículos exclusivos de piel y pieles exóticas, seleccionados para quienes valoran la calidad inigualable.
+                    </p>
+                </div>
+
+                <div class="info-card p-6 md:p-8 rounded-2xl flex flex-col h-full shadow-sm">
+                    <h3 class="text-base md:text-xl font-bold mb-4 text-gray-900 text-center tracking-tight border-b border-gray-100 pb-4">Mexican Handicrafts</h3>
+                    <p class="text-gray-700 leading-relaxed text-justify mb-4 text-xs md:text-base">
+                        A curated selection of Mexican handicrafts that celebrate the vibrant essence and colorful spirit of our culture.
+                    </p>
+                    <p class="text-[10px] text-gray-400 leading-relaxed text-justify mt-auto pt-4 border-t border-gray-50">
+                        Una selección curada de artesanía mexicana que celebra la esencia vibrante y el colorido de nuestra cultura.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Fotos -->
+    <section id="gallery" class="py-12 md:py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 md:mb-12">
+                <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4 uppercase tracking-wider">Visual Store Gallery</h2>
+                <p class="text-gray-500 text-xs md:text-lg">Haz clic en cualquier imagen para ver los detalles.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/0jXLFyDp/IMG-0118.jpg')">
+                    <img src="https://i.postimg.cc/0jXLFyDp/IMG-0118.jpg" alt="Amate Bark Paper Art" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-sm md:text-lg">Amate Bark Paper Art</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/HxXwFZMJ/IMG-0175.jpg')">
+                    <img src="https://i.postimg.cc/HxXwFZMJ/IMG-0175.jpg" alt="Authentic Leather Handbag" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-lg">Authentic Leather Handbag</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/gkJwZt0Q/IMG-0103.jpg')">
+                    <img src="https://i.postimg.cc/gkJwZt0Q/IMG-0103.jpg" alt="Artisanal Jute Indoor Lighting" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-sm md:text-lg">Artisanal Jute Indoor Lighting</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/HLWFYMzc/IMG-0128.jpg')">
+                    <img src="https://i.postimg.cc/HLWFYMzc/IMG-0128.jpg" alt="Hand-painted slip-coated ceramics" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-sm md:text-lg">Hand-painted slip-coated ceramics</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/Fs7RRfWr/IMG-0298.jpg')">
+                    <img src="https://i.postimg.cc/Fs7RRfWr/IMG-0298.jpg" alt="Fine .925 Sterling Silver Collection" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-sm md:text-lg">Fine .925 Sterling Silver Collection</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl cursor-pointer shadow-md aspect-square md:aspect-video" onclick="openModal('https://i.postimg.cc/4xpX7pp2/IMG-0245.jpg')">
+                    <img src="https://i.postimg.cc/4xpX7pp2/IMG-0245.jpg" alt="Hand-Carved Wood Sculptures" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition-opacity flex items-end p-4 md:p-6">
+                        <span class="text-white font-semibold text-sm md:text-lg">Hand-Carved Wood Sculptures</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección del Mapa -->
+    <section id="location-map" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2 uppercase tracking-widest px-2">Find Us</h2>
+                <div class="w-12 md:w-16 h-1 bg-chedron mx-auto"></div>
+            </div>
+            <div class="w-full h-[280px] md:h-[450px] rounded-xl md:rounded-3xl overflow-hidden shadow-md border border-gray-100">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3655.4208!2d-110.2275273!3d23.450825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86af07cce04e19e5%3A0x9c0c6f8e6d55cbf8!2sHacienda%20Santa%20Ana!5e0!3m2!1ses-419!2smx!4v1714412345678!5m2!1ses-419!2smx" 
+                    class="w-full h-full border-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página -->
+    <footer id="location" class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left mb-8">
+                <div class="mb-6 md:mb-0">
+                    <span class="brand-text text-base md:text-3xl tracking-[0.25em]">HACIENDA SANTA ANA</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.instagram.com/haciendasantaana.bcs/" target="_blank" rel="noopener noreferrer" class="hover:text-chedron transition-colors text-2xl text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start text-center md:text-left">
+                <div>
+                    <h4 class="text-base md:text-xl font-semibold mb-4 uppercase tracking-widest text-white">Our Location</h4>
+                    <p class="text-gray-400 flex items-center justify-center md:justify-start text-xs md:text-lg leading-relaxed">
+                        <i class="fas fa-map-marker-alt mr-2 text-chedron"></i>
+                        Calle Legaspy #3, Todos Santos, La Paz, BCS, México.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Imagen -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="absolute top-5 right-5 text-white text-4xl md:text-6xl font-light cursor-pointer hover:text-gray-300 transition">&times;</span>
+        <img id="modalImg" class="max-w-full max-h-[80vh] md:max-h-[85vh] rounded-lg shadow-2xl object-contain">
+    </div>
+
+    <script>
+        // Manejo de bienvenida
+        window.addEventListener('load', () => {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            setTimeout(() => {
+                welcomeScreen.classList.add('fade-out');
+            }, 1000);
+        });
+
+        // Galería
+        function openModal(src) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'flex';
+            modalImg.src = src;
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeModal();
+        });
+    </script>
+</body>
+</html>
